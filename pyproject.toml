@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefect-flow-dag-examples"
+version = "0.1.0"
+description = "Local Prefect flows for testing DAG shapes and execution modes."
+requires-python = ">=3.9"
+dependencies = [
+    "networkx>=2.8,<4",
+    "prefect>=3,<4",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dask = [
+    "prefect-dask>=0.3",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prefect_flow_examples = ["dag_specs/*.yaml"]

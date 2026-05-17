@@ -1,0 +1,20 @@
+name: fan_in
+description: A generated extract/transform fan-in graph with a final write.
+parameters:
+  width:
+    default: 8
+template:
+  kind: extract_transform_fan_in
+  width_parameter: width
+  extract:
+    id_prefix: extract
+    operation: step
+  transform:
+    id_prefix: transform
+    operation: multiply_step
+  aggregate:
+    id: aggregate
+    operation: reduce_sum
+  terminal:
+    id: fan-in-report
+    operation: write_report

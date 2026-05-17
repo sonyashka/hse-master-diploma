@@ -1,0 +1,24 @@
+name: combined
+description: A generated deep chain of wide layers.
+parameters:
+  layers:
+    default: 4
+  width:
+    default: 5
+template:
+  kind: layered_fan_in
+  seed:
+    id: combined-seed
+    operation: step
+    value: 0
+  layers_parameter: layers
+  width_parameter: width
+  branch:
+    id_prefix: combined-layer
+    operation: multiply_step
+  join:
+    id_prefix: combined-layer
+    operation: reduce_sum
+  terminal:
+    id: combined-summary
+    operation: reduce_sum

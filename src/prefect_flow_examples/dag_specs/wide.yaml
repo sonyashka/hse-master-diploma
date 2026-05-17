@@ -1,0 +1,14 @@
+name: wide
+description: A generated wide fan-out followed by one reducer.
+parameters:
+  width:
+    default: 12
+template:
+  kind: wide_fan_in
+  branches:
+    id_prefix: wide-branch
+    operation: step
+    count_parameter: width
+  terminal:
+    id: wide-reduce
+    operation: reduce_sum
